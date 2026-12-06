@@ -1,0 +1,5 @@
+hyper3labs:
+  name: "hyper³labs"
+  url: https://hyper3labs.com/
+# Use reviewed contributor IDs. Each entry accepts name, url, orcid,
+# and affiliations (a list of { name, url } mappings).

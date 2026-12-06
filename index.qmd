@@ -1,0 +1,73 @@
+---
+title: Research and learning
+pagetitle: Research and learning
+description: Explore the geometry behind representation learning, hierarchical embeddings, vision-language models, and information retrieval.
+page-layout: full
+title-block-style: none
+toc: false
+---
+::: {.home-page}
+
+::: {.hero-grid}
+
+::: {.hero-copy}
+
+# Understanding the geometry of [intelligence]{}
+
+Explore hyperbolic geometry, representation learning, and the mathematical foundations of modern information retrieval.
+
+::: {.hero-actions}
+[Explore the Poincaré disk](demos/poincare-ball/index.qmd){.action-primary}
+[Browse series](series/index.qmd){.action-link}
+:::
+
+:::
+
+<figure class="hero-figure">
+<img src="assets/diagrams/poincare-atlas.svg" width="600" height="468" fetchpriority="high" alt="Poincaré disk with concentric distance rings and families of geodesics meeting its boundary at right angles.">
+<figcaption><strong>The Poincaré disk</strong><span>Constant curvature K = −1</span></figcaption>
+</figure>
+
+:::
+
+::: {.home-index}
+
+::: {}
+## Latest publications
+
+<!-- platform:latest -->
+
+[Browse articles](articles/index.qmd){.action-link}
+:::
+
+::: {}
+## Interactive research
+
+[Distance in the Poincaré disk](demos/poincare-ball/index.qmd)
+
+Move a point along a radius and compare its distance from the origin in Euclidean and hyperbolic geometry.
+:::
+
+:::
+
+::: {.home-footer-grid}
+
+::: {}
+## Featured series
+
+<!-- platform:featured -->
+
+[Series directory](series/index.qmd){.action-link}
+:::
+
+::: {}
+## From hyper³labs
+
+The research and learning library accompanies Hyper3Labs’ work on hyperbolic representations for search and retrieval.
+
+<!-- platform:official-home -->
+:::
+
+:::
+
+:::

@@ -1,0 +1,5 @@
+---
+title: Educational series
+description: Read the published courses in chapter order, with prerequisites, learning objectives, and references.
+---
+<!-- platform:series -->
