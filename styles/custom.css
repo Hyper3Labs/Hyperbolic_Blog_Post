@@ -100,8 +100,8 @@ main .callout.callout-style-simple { border: 1px solid var(--rule); background: 
    to the left on wide screens; cap the grid and center it under the navbar instead. */
 #quarto-content.page-layout-article,
 #title-block-header { padding-inline: max(0px, calc((100% - 1440px) / 2)); }
-main.content > :is(p, ul, ol, blockquote, dl, .callout, .chapter-context),
-main.content section > :is(p, ul, ol, blockquote, dl, h2, h3, h4) { max-width: 72ch; }
+main.content > :is(p, ul, ol, blockquote, dl, .callout, .chapter-context, .plate),
+main.content section > :is(p, ul, ol, blockquote, dl, h2, h3, h4, .plate) { max-width: 72ch; }
 @media (min-width: 1800px) { html { font-size: 17px; } }
 
 /* Chapter banner with a computed hyperbolic scene behind the title. */

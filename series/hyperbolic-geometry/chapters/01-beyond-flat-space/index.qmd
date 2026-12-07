@@ -9,7 +9,8 @@ categories:
 - Geometry
 - Embeddings
 reading-minutes: 22
-draft: true
+date: 2026-12-07
+draft: false
 series: hyperbolic-geometry
 chapter: 1
 title-block-banner: true
@@ -65,7 +66,7 @@ On a plane, one number is no longer enough. You need two independent numbers, on
 
 Adding a height coordinate gives us ordinary three-dimensional space, denoted by $\mathbb{R}^3$.
 
-![From one dimension to three. Each added axis adds one independent coordinate.](images/dimensions-r1-r3.png){#fig-dimensions .plate .column-body-outset fig-alt="Three panels. In R1 a point P = (3) sits on a number line. In R2 a point P = (3, 2) sits on a plane with x and y axes. In R3 a point P = (3, 1, 4) sits in a three-dimensional coordinate frame with x, y and z axes."}
+![From one dimension to three. Each added axis adds one independent coordinate.](images/dimensions-r1-r3.png){#fig-dimensions .plate fig-alt="Three panels. In R1 a point P = (3) sits on a number line. In R2 a point P = (3, 2) sits on a plane with x and y axes. In R3 a point P = (3, 1, 4) sits in a three-dimensional coordinate frame with x, y and z axes."}
 
 Mathematically, we do not have to stop at three dimensions. We can extend the same idea to any number of dimensions, denoted by $\mathbb{R}^n$, where each point is described by $n$ coordinates.
 
@@ -161,7 +162,7 @@ $$
 
 This flatness gives Euclidean geometry several familiar properties. Parallel lines remain the same distance apart, and the interior angles of every triangle add up to exactly 180°.
 
-![The geometry of flat space: the geodesic is the shortest path, parallel lines keep a constant separation, and a triangle's angles sum to 180°.](images/flat-space-geometry.png){#fig-flat .plate .column-body-outset fig-alt="Three panels under the label K = 0, zero curvature. Geodesics: a straight segment from A to B beneath a longer dashed arc. Parallel lines: two horizontal lines joined by three equal perpendicular gaps marked d. Triangle angles: an equilateral triangle with three 60° angles and the equation alpha + beta + gamma = 180°."}
+![The geometry of flat space: the geodesic is the shortest path, parallel lines keep a constant separation, and a triangle's angles sum to 180°.](images/flat-space-geometry.png){#fig-flat .plate fig-alt="Three panels under the label K = 0, zero curvature. Geodesics: a straight segment from A to B beneath a longer dashed arc. Parallel lines: two horizontal lines joined by three equal perpendicular gaps marked d. Triangle angles: an equilateral triangle with three 60° angles and the equation alpha + beta + gamma = 180°."}
 
 These properties might seem obvious because we have encountered them throughout our lives. However, they are not universal properties of every mathematical geometry.
 
@@ -282,7 +283,7 @@ For any fixed number of dimensions, this is polynomial growth.
 
 Here, we encounter a fundamental mismatch: the hierarchy grows exponentially, while the available Euclidean volume grows polynomially with radius.
 
-![The growth mismatch between hierarchies and Euclidean space, on a linear scale (left) and a logarithmic scale (right). Each tree level adds one fixed unit of spatial radius, and each curve shows a unitless ratio to its value at 1.](images/growth-mismatch.png){#fig-growth-mismatch .plate .column-body-outset fig-alt="Two charts of normalized growth against tree depth or spatial radius from 1 to 16. A teal binary-tree curve grows exponentially; orange and grey dashed curves show 2D Euclidean t² and 3D Euclidean t³ growth. On the linear scale the tree curve shoots above 30,000 while the polynomial curves stay near zero. On the logarithmic scale the tree curve is a straight line that crosses above both polynomial curves. A note states that 2^(t−1) divided by tⁿ tends to infinity for every fixed positive integer n."}
+![The growth mismatch between hierarchies and Euclidean space, on a linear scale (left) and a logarithmic scale (right). Each tree level adds one fixed unit of spatial radius, and each curve shows a unitless ratio to its value at 1.](images/growth-mismatch.png){#fig-growth-mismatch .plate fig-alt="Two charts of normalized growth against tree depth or spatial radius from 1 to 16. A teal binary-tree curve grows exponentially; orange and grey dashed curves show 2D Euclidean t² and 3D Euclidean t³ growth. On the linear scale the tree curve shoots above 30,000 while the polynomial curves stay near zero. On the logarithmic scale the tree curve is a straight line that crosses above both polynomial curves. A note states that 2^(t−1) divided by tⁿ tends to infinity for every fixed positive integer n."}
 
 As the hierarchy becomes deeper, the number of nodes increases much faster than the available space, assuming we want each hierarchical level to occupy a comparable increase in distance from the root and distinct nodes to remain sufficiently separated.
 
@@ -294,7 +295,7 @@ We want parent nodes to remain close to their children. We also want nodes belon
 
 As the tree grows, satisfying all these requirements simultaneously becomes increasingly difficult.
 
-![When hierarchical distances become distorted. A two-dimensional Euclidean embedding obtained using metric multidimensional scaling; deviations from the identity line indicate distortion of the original tree distances.](images/euclidean-distortion.png){#fig-distortion .plate .column-body-outset fig-alt="Three panels. Original hierarchy: a tree with leaves P and Q that are 8 edges apart. 2D Euclidean embedding: the same nodes scattered on a plane, where P and Q are 5.72 units apart. Distance preservation: a scatter plot of embedded Euclidean distance against original tree distance, with points spread around the identity line. Mean relative error 16.8 percent, normalized stress 0.1623."}
+![When hierarchical distances become distorted. A two-dimensional Euclidean embedding obtained using metric multidimensional scaling; deviations from the identity line indicate distortion of the original tree distances.](images/euclidean-distortion.png){#fig-distortion .plate fig-alt="Three panels. Original hierarchy: a tree with leaves P and Q that are 8 edges apart. 2D Euclidean embedding: the same nodes scattered on a plane, where P and Q are 5.72 units apart. Distance preservation: a scatter plot of embedded Euclidean distance against original tree distance, with points spread around the identity line. Mean relative error 16.8 percent, normalized stress 0.1623."}
 
 We may be forced to place unrelated nodes too close together, separate related nodes farther than intended, or stretch some distances to make room for additional nodes.
 
@@ -328,7 +329,7 @@ But Euclidean space is not the only geometry we can study. A space can be curved
 
 A useful way to begin is to compare three surfaces. A flat sheet has zero Gaussian curvature. The surface of a sphere has positive Gaussian curvature: it bends in the same general direction along two perpendicular directions. A saddle-shaped surface has negative Gaussian curvature: it bends one way along one direction and the opposite way along the perpendicular direction.
 
-![Three local geometries: zero, positive, and negative Gaussian curvature. The saddle illustrates negative curvature locally.](images/gaussian-curvature.png){#fig-curvatures .plate .column-body-outset fig-alt="Three surfaces drawn as meshes. A flat grey plane labeled K = 0, an orange sphere labeled K > 0 and a teal saddle labeled K < 0."}
+![Three local geometries: zero, positive, and negative Gaussian curvature. The saddle illustrates negative curvature locally.](images/gaussian-curvature.png){#fig-curvatures .plate fig-alt="Three surfaces drawn as meshes. A flat grey plane labeled K = 0, an orange sphere labeled K > 0 and a teal saddle labeled K < 0."}
 
 These surfaces are useful visual examples, but there is an important distinction: hyperbolic space is not simply a physical saddle. A saddle helps us visualize negative curvature locally. Hyperbolic space is a mathematical space whose curvature is negative throughout; in the standard constant-curvature case, the same negative curvature applies at every point.
 
@@ -386,7 +387,7 @@ In Euclidean geometry, the interior angles of every triangle add up to exactly 1
 
 For example, a hyperbolic triangle might have interior angles of 50°, 60°, and 40°. Its angle sum is 150°, giving it an angle defect of 30°. In a hyperbolic plane of fixed curvature, larger triangles have larger angle defects.
 
-![A Euclidean triangle has an angle sum of 180°, while a hyperbolic triangle has an angle sum below 180°.](images/triangle-angle-sums.png){#fig-triangles .plate .column-body-outset fig-alt="Three triangles. On a flat plane, a straight-sided triangle with angles 3 × 60° = 180°. On a sphere, a triangle with outward-bulging sides and angles 3 × 90° = 270°. In a hyperbolic disk, a triangle with inward-curving sides and angles 3 × 30° = 90°."}
+![A Euclidean triangle has an angle sum of 180°, while a hyperbolic triangle has an angle sum below 180°.](images/triangle-angle-sums.png){#fig-triangles .plate fig-alt="Three triangles. On a flat plane, a straight-sided triangle with angles 3 × 60° = 180°. On a sphere, a triangle with outward-bulging sides and angles 3 × 90° = 270°. In a hyperbolic disk, a triangle with inward-curving sides and angles 3 × 30° = 90°."}
 
 ### There are many parallel lines {#sec-parallels}
 
