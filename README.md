@@ -100,6 +100,8 @@ The test build uses a reserved example domain for metadata. The browser serves t
 
 Read [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md), then use the [Impeccable skill](https://impeccable.style/) for scoped typography, layout, or accessibility work. Load the project context, use the relevant playbook, inspect the real render at phone and desktop widths, and verify both themes. Update DESIGN.md when a durable design decision changes.
 
+Chapter banners can show a three.js scene behind the title. Its source is `scripts/hero/hyperbolic-hero.mjs`. After editing it, run `npm ci` once and then `npm run build:hero`, and commit the regenerated `assets/js/hyperbolic-hero.js`. The site build itself stays free of JavaScript tooling.
+
 ## Deploy on GitHub Pages
 
 A repository administrator sets **Settings → Pages → Source** to **GitHub Actions**. Once the organization has approved publication and the change is merged, the publish workflow reads the configured base URL from GitHub Pages, validates and renders the site, then uploads and deploys `_site/`. The Pages URL appears in the workflow’s environment. A repository URL would have the form `https://hyper3labs.github.io/Hyperbolic_Blog_Post/`. Confirm the repository visibility and the organization’s Pages access settings before launch. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

@@ -1,0 +1,17 @@
+id: hyperbolic-geometry
+title: Hyperbolic Geometry for Machine Learning
+description: An intuitive path from flat Euclidean space to hyperbolic geometry and the hierarchical embeddings built on it.
+audience: Machine learning practitioners and students who use embeddings and want an intuitive and formal grounding in non-Euclidean geometry.
+objectives:
+  - Explain what a metric space is and how embeddings use distance and angle as similarity.
+  - Describe why the polynomial volume growth of Euclidean space distorts large hierarchies.
+  - Interpret negative curvature through triangles, parallel lines, geodesics and area growth.
+  - Recognize when a hierarchical dataset may benefit from a hyperbolic embedding.
+prerequisites:
+  - High-school algebra and the Pythagorean theorem.
+  - Familiarity with vectors and the idea of an embedding.
+difficulty: Intermediate
+contributors:
+  - seifeldin-elkerdany
+  - mohamed-elbassat
+status: draft

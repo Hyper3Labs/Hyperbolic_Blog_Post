@@ -1,0 +1,492 @@
+---
+title: 'Beyond Flat Space: An Intuitive Guide to Hyperbolic Geometry and Embeddings'
+description: How much room does a family tree need? A tiger photograph leads us from ordinary distances to a disk whose edge is infinitely far away.
+authors:
+- seifeldin-elkerdany
+- mohamed-elbassat
+difficulty: Intermediate
+categories:
+- Geometry
+- Embeddings
+reading-minutes: 22
+draft: true
+series: hyperbolic-geometry
+chapter: 1
+title-block-banner: true
+nocite: |
+  @*
+---
+
+Imagine you're building an AI system that needs to understand animals. You give it a photograph of a tiger and ask for similar images. Another tiger comes back first, a lion comes next, and an eagle is much farther down the list. That's a sensible result.
+
+Now give the system a different job. You want a search for *mammal* to find that same photograph, even when the only label on it is *tiger*. A tiger is a felid, a felid is a mammal, and a mammal is an animal. Those statements have a direction. Knowing that a photograph contains a mammal leaves open whether it shows a tiger or a whale.
+
+An embedding assigns an item a collection of numbers that we interpret as a point. We can embed photographs, category names, or both if we train them in a shared space. How should we arrange those points so there's room for every branch of the animal family tree? And once they're arranged, how could we tell which way up the tree to go?
+
+## What is a space in mathematics? {#sec-space}
+
+Imagine pinning two places on a map. The pins tell you where the places are. But how far apart are they?
+
+You could measure the straight-line distance between them, or you could count how far you would actually walk along the streets. Interestingly, the same two places can have different distances depending on how we measure them.
+
+![The same two points, measured two ways. The straight line from A to B is 5 units long; the path along the grid is 3 + 4 = 7 units.](images/euclidean-vs-manhattan.png){#fig-two-distances .plate fig-alt="Two coordinate grids with points A at (1, 2) and B at (4, 6). On the left a straight teal segment joins them and is labeled 5 units. On the right an orange path goes 3 units across and then 4 units up, for 7 units in total."}
+
+The coordinates are exactly the same in both cases. However, the straight-line distance, known as **Euclidean distance**, is 5 units, while the shortest distance along the grid, known as **Manhattan distance**, is 7 units.
+
+This reveals an important idea: knowing where two points are does not necessarily tell us how far apart they are. We also need to define how distance is measured.
+
+In mathematics, a **space** is a collection of points equipped with some structure that describes how those points relate to one another. In this article, we are particularly interested in **metric spaces**, spaces equipped with a function, called a **metric**, that measures the distance between points.
+
+Think of coordinates as addresses and the metric as the rule for measuring the distance between those addresses.
+
+But what does any of this have to do with deep learning?
+
+A point does not have to represent a physical location. It can represent an image, a word, a sentence, or even an entire concept. A neural network can transform these objects into lists of numbers, called **embeddings**, which serve as their coordinates in a mathematical space.
+
+By choosing a distance metric, we can measure how close these representations are and use that distance as a notion of similarity.
+
+But if we can represent information in different mathematical spaces, how do we know which space to choose? Does the geometry of the space itself influence how well we can represent the relationships within our data?
+
+To answer these questions, let's start with the geometry we are all familiar with: Euclidean geometry.
+
+## Understanding Euclidean space {#sec-euclidean}
+
+Imagine standing in the middle of an empty field. You can move forward, backward, left, or right. No matter where you stand or which direction you face, a one-meter step is still a one-meter step.
+
+This is the intuition behind **Euclidean space**, the familiar geometry we encounter in everyday life.
+
+It is also the space in which many traditional deep learning models represent their data. But before we understand how these models use it, let's explore some of its fundamental properties.
+
+### Coordinates and dimensions {#sec-dimensions}
+
+Start with a number line. A single number is enough to describe your position, so the line has one dimension, denoted by $\mathbb{R}^1$.
+
+On a plane, one number is no longer enough. You need two independent numbers, one for each axis, to describe your position. This gives us two-dimensional space, denoted by $\mathbb{R}^2$.
+
+Adding a height coordinate gives us ordinary three-dimensional space, denoted by $\mathbb{R}^3$.
+
+![From one dimension to three. Each added axis adds one independent coordinate.](images/dimensions-r1-r3.png){#fig-dimensions .plate .column-body-outset fig-alt="Three panels. In R1 a point P = (3) sits on a number line. In R2 a point P = (3, 2) sits on a plane with x and y axes. In R3 a point P = (3, 1, 4) sits in a three-dimensional coordinate frame with x, y and z axes."}
+
+Mathematically, we do not have to stop at three dimensions. We can extend the same idea to any number of dimensions, denoted by $\mathbb{R}^n$, where each point is described by $n$ coordinates.
+
+Although we cannot directly visualize a 512-dimensional space, the underlying idea remains the same: instead of describing a point using three numbers, we describe it using 512.
+
+This is precisely what happens when a neural network represents an image as a high-dimensional embedding.
+
+### Measuring distance {#sec-distance}
+
+Now that we know how to describe the positions of points, how do we measure the distance between them?
+
+Let's return to the two points from our previous example:
+
+$$
+A=(1,2), \qquad B=(4,6)
+$$
+
+To move from $A$ to $B$, we need to travel three units horizontally and four units vertically. But if we travel directly between the two points, how far do we actually move?
+
+Using the Pythagorean theorem, we can calculate the straight-line distance:
+
+$$
+d_E(A,B)=\sqrt{(4-1)^2+(6-2)^2}=\sqrt{3^2+4^2}=5
+$$
+
+![Euclidean distance on a coordinate grid. The horizontal and vertical differences are the legs of a right triangle.](images/euclidean-distance-triangle.png){#fig-pythagoras .plate fig-alt="A right triangle on a grid with vertices A = (1, 2), C = (4, 2) and B = (4, 6). The horizontal leg is 3 units, the vertical leg is 4 units and the hypotenuse from A to B is 5 units. Below, the formula d_E(A, B) = square root of (4 − 1) squared plus (6 − 2) squared equals 5."}
+
+The horizontal and vertical differences form the two legs of a right triangle, while its hypotenuse represents the Euclidean distance between the points.
+
+The same principle extends beyond two dimensions. For any two points in an $n$-dimensional Euclidean space, the distance is given by:
+
+$$
+d_E(x,y)=\sqrt{\sum_{i=1}^{n}(x_i-y_i)^2}
+$$ {#eq-euclidean-distance}
+
+Imagine two photographs, each represented by a 512-dimensional embedding. To calculate the Euclidean distance between them, we measure the difference along each coordinate, square those differences, add them together, and take the square root.
+
+Another important property is that Euclidean distance does not depend on where the points are located or how the entire coordinate configuration is rotated.
+
+If we slide our triangle somewhere else on the plane, its diagonal remains five units long. If we rotate it, the horizontal and vertical differences may change, but its diagonal still has the same length.
+
+These properties are known as **translation invariance** and **rotation invariance**. They reflect a fundamental characteristic of Euclidean geometry: the same ruler works everywhere.
+
+### Directions and angles {#sec-angles}
+
+Distance tells us how far apart two points are, but it does not tell us which direction we need to travel.
+
+Returning to our previous example, the five-unit diagonal describes the length of the movement from $A$ to $B$. Its angle relative to the positive horizontal axis describes its direction.
+
+We can calculate this angle using:
+
+$$
+\cos\theta=\frac{3}{5}, \qquad \theta=\cos^{-1}\!\left(\frac{3}{5}\right)\approx 53.13^\circ
+$$
+
+A five-unit step directly to the right has exactly the same length, but its direction is different.
+
+![Same magnitude, different directions. Both vectors are 5 units long, and the angle between them is about 53.13°.](images/same-magnitude-different-directions.png){#fig-directions .plate fig-alt="Two arrows start at the origin. Vector u = (5, 0) points along the horizontal axis and vector v = (3, 4) points up and to the right. Both are 5 units long. The angle between them is marked θ = 53.13°, with cos θ = u · v divided by the product of their lengths = 0.6."}
+
+We can also compare two directions directly. Imagine drawing two arrows from the same starting point.
+
+When they point in the same direction, the angle between them is 0°. When they are perpendicular, it is 90°. When they point in opposite directions, it is 180°.
+
+This idea extends naturally to higher dimensions. For two nonzero vectors, the cosine of the angle between them is given by:
+
+$$
+\cos\theta=\frac{u^\top v}{\lVert u\rVert\,\lVert v\rVert}
+$$ {#eq-cosine}
+
+In machine learning, this quantity is commonly known as **cosine similarity**.
+
+Unlike Euclidean distance, which measures how far apart two points are, cosine similarity compares the directions of their corresponding vectors, regardless of their magnitudes.
+
+This distinction is important because the relationships between embeddings can be described using both distances and angles.
+
+Later, when we explore hyperbolic entailment cones, angles will help us understand how geometric relationships can represent hierarchical relationships between concepts.
+
+### Straight lines and zero curvature {#sec-flat}
+
+Imagine stretching a piece of string between two points on a flat sheet of paper. When the string is pulled tight, it forms a straight line.
+
+This straight line represents the shortest possible path between the two points.
+
+In geometry, paths that locally minimize distance are called **geodesics**. In Euclidean space, geodesics are simply straight lines.
+
+But Euclidean space has another fundamental property: it is flat.
+
+Mathematically, we describe this by saying that its curvature is zero:
+
+$$
+K=0
+$$
+
+This flatness gives Euclidean geometry several familiar properties. Parallel lines remain the same distance apart, and the interior angles of every triangle add up to exactly 180°.
+
+![The geometry of flat space: the geodesic is the shortest path, parallel lines keep a constant separation, and a triangle's angles sum to 180°.](images/flat-space-geometry.png){#fig-flat .plate .column-body-outset fig-alt="Three panels under the label K = 0, zero curvature. Geodesics: a straight segment from A to B beneath a longer dashed arc. Parallel lines: two horizontal lines joined by three equal perpendicular gaps marked d. Triangle angles: an equilateral triangle with three 60° angles and the equation alpha + beta + gamma = 180°."}
+
+These properties might seem obvious because we have encountered them throughout our lives. However, they are not universal properties of every mathematical geometry.
+
+As we will see later, changing the curvature of a space changes how distances, angles, and shortest paths behave.
+
+### How does Euclidean space grow? {#sec-euclidean-growth}
+
+So far, we have explored how Euclidean space describes positions, measures distances, and compares directions.
+
+But there is another property that is particularly important when representing complex data: how much space becomes available as we move farther away from a point.
+
+Imagine standing at the center of an empty field and drawing a circle around yourself with a radius of one meter.
+
+Now imagine increasing that radius to two meters, then three meters, and eventually four meters.
+
+How quickly does the area inside your circle increase?
+
+In two-dimensional Euclidean space, the area enclosed by a circle is given by:
+
+$$
+A(r)=\pi r^2
+$$
+
+![How Euclidean space grows. Doubling the radius quadruples the area.](images/euclidean-area-growth.png){#fig-euclidean-area .plate fig-alt="Left: concentric circles of radius 1, 2, 3 and 4 around an origin O. Right: a bar chart of area relative to the radius-1 circle, with bars of 1×, 4×, 9× and 16× for radii 1 to 4. Below, the formula A(r) = πr²."}
+
+Doubling the radius gives us four times the original area. Tripling it gives us nine times the original area. Increasing it by a factor of four gives us sixteen times the original area.
+
+The area increases **quadratically** with the radius.
+
+The same principle extends to three dimensions. The volume enclosed by a sphere is given by:
+
+$$
+V(r)=\frac{4}{3}\pi r^3
+$$
+
+Here, doubling the radius gives us eight times the original volume.
+
+More generally, the volume of a ball in an $n$-dimensional Euclidean space is:
+
+$$
+V_n(r)=C_n r^n
+$$ {#eq-euclidean-volume}
+
+where $C_n$ is a constant that depends on the number of dimensions.
+
+In other words, the growth of Euclidean space depends on its dimensionality:
+
+| Dimension | Measurement               | Formula                  | Growth     |
+|-----------|---------------------------|--------------------------|------------|
+| 1D        | Interval length           | $2r$                     | Linear     |
+| 2D        | Disk area                 | $\pi r^2$                | Quadratic  |
+| 3D        | Ball volume               | $\tfrac{4}{3}\pi r^3$    | Cubic      |
+| nD        | $n$-dimensional ball volume | $C_n r^n$              | Polynomial |
+
+: How the size of a Euclidean ball grows with its radius {#tbl-euclidean-growth}
+
+![Spatial growth across Euclidean dimensions. Each curve shows a unitless ratio to its own volume at radius 1.](images/euclidean-volume-growth.png){#fig-euclidean-volume .plate fig-alt="Line chart of normalized volume against radius from 0 to 6. A grey dashed line for 1D grows linearly, an orange dashed curve for 2D grows quadratically and a teal curve for 3D grows cubically. At radius 4 the curves reach 4×, 16× and 64×. Below, the formulas V_n(r) = C_n rⁿ and V_n(r)/V_n(1) = rⁿ."}
+
+Regardless of how many dimensions we choose, the volume of a fixed-dimensional Euclidean space grows **polynomially** with its radius.
+
+This is known as **polynomial volume growth**, and it is one of the most important properties to understand before exploring hyperbolic geometry.
+
+### Why does the growth of space matter? {#sec-why-growth}
+
+When a neural network generates embeddings, it is not simply assigning a collection of numbers to each object. Ideally, it is also arranging these objects so that their positions reflect meaningful relationships.
+
+Similar images might be placed close together, while unrelated images might be placed farther apart.
+
+Euclidean space provides a natural and effective environment for learning many of these relationships. We can measure distances, compare directions, and perform these operations across hundreds or even thousands of dimensions.
+
+But not all relationships are equally easy to represent.
+
+Some types of data, particularly hierarchical structures, can grow exponentially. Each level may contain several times more elements than the previous one.
+
+This raises an interesting question:
+
+> What happens when we try to represent an exponentially growing hierarchy inside a space whose volume grows polynomially, while attempting to preserve the relationships between its elements?
+
+To understand why this matters, we first need to explore where Euclidean space begins to struggle.
+
+## When does Euclidean space struggle? {#sec-struggle}
+
+So far, Euclidean space seems like a perfectly reasonable place to represent our data. We can measure distances, compare directions, and arrange objects according to their similarities. In fact, Euclidean geometry has been successfully used in many deep learning applications. But what happens when the structure of our data does not naturally match the geometry of the space?
+
+### Not all data is flat {#sec-not-flat}
+
+Imagine organizing our knowledge about animals. At the top, we have the general concept of an *animal*. We can divide animals into more specific groups, such as mammals, birds, and reptiles. Mammals can then be divided into smaller groups, which can be further divided into species.
+
+![A simplified animal hierarchy. Intermediate taxonomic ranks are omitted.](images/animal-hierarchy.png){#fig-animal-tree .plate fig-alt="A tree diagram that becomes more specific from top to bottom. Animals splits into the classes Mammals and Birds. Mammals splits into the families Felidae and Canidae; Birds splits into Strigidae and Accipitridae. The species are Tiger and Lion under Felidae, Gray Wolf and Red Fox under Canidae, Snowy Owl and Tawny Owl under Strigidae, and Golden Eagle and Bald Eagle under Accipitridae."}
+
+Notice that we are not simply dealing with a collection of unrelated objects. There is an underlying hierarchical structure. A tiger and a lion are closely related because they belong to the same family, while a tiger and an eagle share a much more distant relationship.
+
+Ideally, we want our embeddings to preserve these relationships. We want related concepts to remain close to one another, distant concepts to remain separated, and the overall hierarchical structure to be preserved.
+
+### The problem of exponential growth {#sec-exponential}
+
+To understand where Euclidean space begins to struggle, consider a simple binary tree in which every node has two children.
+
+At depth zero, we have one node. At depth one, we have two nodes. At depth two, we have four nodes, followed by eight, sixteen, thirty-two, and so on.
+
+The number of nodes at depth $d$ is given by:
+
+$$
+N(d)=2^d
+$$ {#eq-tree-nodes}
+
+![Exponential growth in a hierarchy. The number of nodes doubles at every level.](images/binary-tree-growth.png){#fig-binary-tree .plate fig-alt="A binary tree with five levels. Labels on the right read depth 0: 1 node, depth 1: 2 nodes, depth 2: 4 nodes, depth 3: 8 nodes and depth 4: 16 nodes. Below, the formula N(d) = 2^d."}
+
+This is known as **exponential growth**. Even though we increase the depth by only one at each step, the number of nodes doubles.
+
+Now recall what we learned about Euclidean space in the previous section. The volume of an $n$-dimensional Euclidean ball grows according to @eq-euclidean-volume:
+
+$$
+V_n(r)=C_n r^n
+$$
+
+For any fixed number of dimensions, this is polynomial growth.
+
+Here, we encounter a fundamental mismatch: the hierarchy grows exponentially, while the available Euclidean volume grows polynomially with radius.
+
+![The growth mismatch between hierarchies and Euclidean space, on a linear scale (left) and a logarithmic scale (right). Each tree level adds one fixed unit of spatial radius, and each curve shows a unitless ratio to its value at 1.](images/growth-mismatch.png){#fig-growth-mismatch .plate .column-body-outset fig-alt="Two charts of normalized growth against tree depth or spatial radius from 1 to 16. A teal binary-tree curve grows exponentially; orange and grey dashed curves show 2D Euclidean t² and 3D Euclidean t³ growth. On the linear scale the tree curve shoots above 30,000 while the polynomial curves stay near zero. On the logarithmic scale the tree curve is a straight line that crosses above both polynomial curves. A note states that 2^(t−1) divided by tⁿ tends to infinity for every fixed positive integer n."}
+
+As the hierarchy becomes deeper, the number of nodes increases much faster than the available space, assuming we want each hierarchical level to occupy a comparable increase in distance from the root and distinct nodes to remain sufficiently separated.
+
+### The cost of preserving relationships {#sec-distortion}
+
+Imagine trying to arrange an increasingly large tree inside a two-dimensional Euclidean plane while preserving the distances between its nodes.
+
+We want parent nodes to remain close to their children. We also want nodes belonging to different branches to remain sufficiently separated. At the same time, we want the distance between any two nodes to reflect their relationship within the hierarchy.
+
+As the tree grows, satisfying all these requirements simultaneously becomes increasingly difficult.
+
+![When hierarchical distances become distorted. A two-dimensional Euclidean embedding obtained using metric multidimensional scaling; deviations from the identity line indicate distortion of the original tree distances.](images/euclidean-distortion.png){#fig-distortion .plate .column-body-outset fig-alt="Three panels. Original hierarchy: a tree with leaves P and Q that are 8 edges apart. 2D Euclidean embedding: the same nodes scattered on a plane, where P and Q are 5.72 units apart. Distance preservation: a scatter plot of embedded Euclidean distance against original tree distance, with points spread around the identity line. Mean relative error 16.8 percent, normalized stress 0.1623."}
+
+We may be forced to place unrelated nodes too close together, separate related nodes farther than intended, or stretch some distances to make room for additional nodes.
+
+When the distances in an embedding space differ from the original distances in the data, we refer to this discrepancy as **embedding distortion**.
+
+One possible solution is to increase the dimensionality of our Euclidean space. Higher-dimensional spaces provide more room to arrange points and can help reduce distortion. However, this requires larger embeddings, potentially increasing storage requirements and computational costs.
+
+More importantly, increasing dimensionality does not change the fundamental growth behavior of Euclidean geometry. For any fixed finite dimension, its volume still grows polynomially with radius.
+
+### Is Euclidean space the wrong choice? {#sec-wrong-choice}
+
+Not necessarily.
+
+Euclidean space is powerful, computationally convenient, and well suited to many machine learning problems. It can also represent hierarchical structures, particularly when sufficient dimensionality is available.
+
+The problem is not that Euclidean space cannot represent hierarchies. The problem is that its intrinsic geometry does not naturally match the exponential growth of large branching structures.
+
+This raises an interesting question:
+
+> Instead of increasing the dimensionality of our space to accommodate the structure of our data, what if we could change the geometry of the space itself?
+
+What if there were a mathematical space whose volume grew exponentially with distance, just like the number of nodes in a branching hierarchy?
+
+Such a space already exists, and it is known as **hyperbolic space**.
+
+## From flat spaces to curved spaces {#sec-curved}
+
+In the previous section, we explored Euclidean space and its defining property: zero curvature. Its geometry is flat, so the familiar rules of ordinary geometry apply. A straight line gives the shortest path between two points, parallel lines remain the same distance apart, and the interior angles of a triangle add up to 180°.
+
+But Euclidean space is not the only geometry we can study. A space can be curved, and changing its curvature changes the way distances, angles, and shortest paths behave.
+
+A useful way to begin is to compare three surfaces. A flat sheet has zero Gaussian curvature. The surface of a sphere has positive Gaussian curvature: it bends in the same general direction along two perpendicular directions. A saddle-shaped surface has negative Gaussian curvature: it bends one way along one direction and the opposite way along the perpendicular direction.
+
+![Three local geometries: zero, positive, and negative Gaussian curvature. The saddle illustrates negative curvature locally.](images/gaussian-curvature.png){#fig-curvatures .plate .column-body-outset fig-alt="Three surfaces drawn as meshes. A flat grey plane labeled K = 0, an orange sphere labeled K > 0 and a teal saddle labeled K < 0."}
+
+These surfaces are useful visual examples, but there is an important distinction: hyperbolic space is not simply a physical saddle. A saddle helps us visualize negative curvature locally. Hyperbolic space is a mathematical space whose curvature is negative throughout; in the standard constant-curvature case, the same negative curvature applies at every point.
+
+The geometry we are about to explore is called **hyperbolic geometry**. It is characterized by constant negative curvature, and it behaves differently from the flat geometry we have used so far.
+
+## Understanding negative curvature {#sec-negative-curvature}
+
+We have established that hyperbolic space has negative curvature. But what does that statement mean mathematically?
+
+For a smooth surface, one way to describe its local curvature is through two quantities called the **principal curvatures**. Imagine examining a tiny patch of a surface in two perpendicular directions. The surface may bend differently along each direction. The principal curvatures, usually written as $k_1$ and $k_2$, describe the bending along the two principal directions.
+
+A sphere bends in the same general direction along both principal directions. A saddle behaves differently: it curves upward in one direction and downward in the perpendicular direction. The two principal curvatures therefore have opposite signs.
+
+![A saddle bends in opposite directions along its two principal directions. At the center, the two sections follow perpendicular principal directions.](images/saddle-principal-curvatures.png){#fig-saddle .plate fig-alt="A grey saddle surface with two perpendicular sections through its center. A teal section curves upward, labeled k₁ > 0, and an orange section curves downward, labeled k₂ < 0. Beside it, the equation K = k₁k₂ < 0."}
+
+Gaussian curvature combines these two principal curvatures by multiplying them:
+
+$$
+K = k_1 \cdot k_2
+$$ {#eq-gaussian-curvature}
+
+The sign of the product tells us which type of local geometry we have:
+
+- If the two principal curvatures have the same sign, their product is positive: $K > 0$.
+- If they have opposite signs, their product is negative: $K < 0$.
+- If at least one principal curvature is zero, their product is zero: $K = 0$.
+
+For a sphere, both principal curvatures have the same sign, so its Gaussian curvature is positive. For a saddle, one is positive and the other is negative, so the product is negative. A flat plane has zero curvature in both directions.
+
+| Sign      | Geometry           |
+|-----------|--------------------|
+| $K > 0$   | Positive curvature |
+| $K = 0$   | Zero curvature     |
+| $K < 0$   | Negative curvature |
+
+: The sign of the Gaussian curvature {#tbl-curvature-sign}
+
+In hyperbolic geometry, we commonly study spaces with constant negative curvature. A convenient convention is to normalize the curvature to:
+
+$$
+K = -1
+$$
+
+The value $-1$ is a choice of scale, not a claim that every negatively curved space must have exactly this curvature. Other negative values are possible. The important feature is the negative sign: it gives the space a geometry that differs fundamentally from Euclidean space.
+
+That difference becomes easier to see when we look at triangles, parallel lines, shortest paths, and — most importantly for our discussion — how much space becomes available as we move away from a point.
+
+## How geometry behaves in hyperbolic space {#sec-hyperbolic-behaviour}
+
+We can understand hyperbolic geometry by revisiting a few rules that seemed almost inevitable in the Euclidean plane.
+
+### Triangles have an angle sum below 180° {#sec-triangles}
+
+In Euclidean geometry, the interior angles of every triangle add up to exactly 180°. In hyperbolic geometry, the sum is always less than 180°. The difference between 180° and the triangle's angle sum is called its **angle defect**.
+
+For example, a hyperbolic triangle might have interior angles of 50°, 60°, and 40°. Its angle sum is 150°, giving it an angle defect of 30°. In a hyperbolic plane of fixed curvature, larger triangles have larger angle defects.
+
+![A Euclidean triangle has an angle sum of 180°, while a hyperbolic triangle has an angle sum below 180°.](images/triangle-angle-sums.png){#fig-triangles .plate .column-body-outset fig-alt="Three triangles. On a flat plane, a straight-sided triangle with angles 3 × 60° = 180°. On a sphere, a triangle with outward-bulging sides and angles 3 × 90° = 270°. In a hyperbolic disk, a triangle with inward-curving sides and angles 3 × 30° = 90°."}
+
+### There are many parallel lines {#sec-parallels}
+
+The familiar rule about parallel lines also changes. In Euclidean geometry, given a line and a point outside it, there is exactly one line through that point that does not intersect the original line. In hyperbolic geometry, there are infinitely many distinct lines through the external point that do not intersect the original line.
+
+This is not just a visual oddity. It is one of the defining differences between Euclidean and hyperbolic geometry, and it follows from the different geometry of the space.
+
+![The parallel-line rule differs between Euclidean and hyperbolic geometry. In each panel, the teal lines pass through P and avoid the given line.](images/parallel-lines.png){#fig-parallels .plate fig-alt="Two panels. Euclidean plane: a single teal line through point P runs parallel to a grey given line below it, labeled one nonintersecting line through P. Poincaré disk: three teal arcs pass through P and none meets the grey given geodesic, labeled three of infinitely many through P."}
+
+### Straight lines become geodesics {#sec-geodesics}
+
+In a curved space, the equivalent of a straight line is called a **geodesic**. A geodesic is a path that locally minimizes distance. In Euclidean space, geodesics are ordinary straight lines. In hyperbolic space, their appearance depends on the model we use to represent the geometry.
+
+This distinction will become especially important when we introduce the **Poincaré disk**. In that model, geodesics are represented by circular arcs that meet the boundary at right angles, along with diameters through the center. They may look curved on the page, but they play the role that straight lines play in Euclidean geometry.
+
+![Geodesics in the Poincaré disk appear as diameters or as circular arcs that meet the ideal boundary at right angles.](images/poincare-geodesics.png){#fig-geodesics .plate fig-alt="A circle representing the Poincaré disk. An orange diameter runs horizontally through the center. Above and below it, two teal circular arcs meet the boundary circle, with right-angle marks where they touch it."}
+
+Together, these properties show that negative curvature changes more than the appearance of a drawing. It changes the geometry itself. The next question is how this geometry affects the amount of space available as we move farther from a point.
+
+## How does hyperbolic space grow? {#sec-hyperbolic-growth}
+
+One of the most important differences between Euclidean and hyperbolic geometry is how quickly the area around a point grows as we increase the radius.
+
+In the two-dimensional Euclidean plane, the area enclosed by a circle of radius $r$ is:
+
+$$
+A_E(r) = \pi r^2
+$$
+
+The area therefore grows quadratically with the radius. If we double the radius, the enclosed area becomes four times as large. If we triple it, the area becomes nine times as large.
+
+Now consider a two-dimensional hyperbolic space with constant curvature normalized to $K = -1$. The area enclosed by a hyperbolic circle of radius $r$ is:
+
+$$
+A_H(r) = 2\pi\left(\cosh r - 1\right)
+$$ {#eq-hyperbolic-area}
+
+Here, $\cosh$ is the hyperbolic cosine function:
+
+$$
+\cosh r = \frac{e^{r} + e^{-r}}{2}
+$$
+
+Substituting this definition into the area formula gives:
+
+$$
+A_H(r) = \pi\left(e^{r} + e^{-r} - 2\right)
+$$
+
+As $r$ becomes large, the $e^{r}$ term dominates while $e^{-r}$ becomes very small. The constant term also becomes negligible in comparison. The area therefore behaves approximately like:
+
+$$
+A_H(r) \approx \pi e^{r} \qquad \text{for large } r
+$$
+
+This is **exponential growth**. Unlike the Euclidean plane, where area grows with the square of the radius, the area of a hyperbolic disk grows approximately exponentially with radius.
+
+![Euclidean disk area grows quadratically with radius, while hyperbolic disk area grows exponentially for large radii. The chart compares area at the same intrinsic radius in each geometry.](images/area-growth-comparison.png){#fig-area-growth .plate fig-alt="Top: a Euclidean disk with evenly spaced rings at radii 1 to 4, whose areas are in the ratio 1, 4, 9, 16, beside a Poincaré disk with K = −1 whose rings at the same intrinsic radii crowd toward the rim. Bottom: a chart of intrinsic area against intrinsic radius from 0 to 4. The dashed Euclidean curve πr² reaches about 50, and the solid hyperbolic curve 2π(cosh r − 1) reaches about 165."}
+
+The key idea is that moving farther from the center of a hyperbolic space opens up much more area than moving the same distance in a Euclidean plane. There is increasingly more room in which points can be placed while remaining at comparable distances from the center.
+
+This is the geometric property that makes hyperbolic space especially interesting for data with a branching structure.
+
+## How could hyperbolic space address Euclidean space's limitations? {#sec-hyperbolic-hierarchies}
+
+In the previous section, we saw a mismatch between the way hierarchical structures grow and the way Euclidean space expands. A hierarchy can produce exponentially more nodes at each successive level, while the volume of a fixed-dimensional Euclidean ball grows polynomially with its radius.
+
+To see why this matters, imagine a simple hierarchy in which each node has two children. Starting from a single root, the number of nodes at depth $d$ is:
+
+$$
+N(d) = 2^{d}
+$$
+
+At depth zero, there is one node. At depth one, there are two. At depth two, there are four, followed by eight, sixteen, and so on. Every additional level doubles the number of nodes.
+
+Now compare this with the area-growth rules we have just introduced. In a two-dimensional Euclidean plane, the area available within radius $r$ grows as $\pi r^2$. In a two-dimensional hyperbolic space with $K = -1$, it grows as $2\pi(\cosh r - 1)$, which is approximately $\pi e^{r}$ for large $r$.
+
+![Hyperbolic geometry provides a natural way to spread the branches of a hierarchy as the number of nodes increases. The same four-level tree advances one intrinsic unit per level in each layout; both are conceptual layouts with hand-chosen angles and varying edge lengths.](images/tree-in-two-geometries.png){#fig-tree-geometries .plate fig-alt="The same four-level branching tree drawn twice. In the Euclidean plane the outer leaves crowd together, and a marked pair of neighboring leaves is 1.56 units apart. In the Poincaré disk the branches curve toward the boundary, and the same marked pair is 4.75 units apart."}
+
+This does not mean that Euclidean space is incapable of representing a hierarchy. Euclidean embeddings can represent hierarchical relationships, and increasing the embedding dimension can provide additional flexibility. The challenge is that, at any fixed finite dimension, Euclidean volume still grows polynomially with radius.
+
+Hyperbolic geometry offers a different growth pattern. Its exponential expansion is much closer to the way the number of nodes grows in a branching hierarchy. This makes it possible to place general concepts closer to the center and increasingly specific concepts farther away, while allowing different branches to spread apart.
+
+Consider our animal example. We might place the broad concept *animal* near the center, with mammals, birds, and reptiles farther out along different branches. More specific groups — such as felids or canids — can occupy positions farther along the mammal branch, while individual species sit farther out still.
+
+![A conceptual hyperbolic embedding of an animal hierarchy, with broad categories near the center and more specific concepts farther outward.](images/animal-hierarchy-hyperbolic.png){#fig-animal-disk .plate fig-alt="A Poincaré disk with Animal at the center. Three branches curve outward: Mammals leads to Felidae, with Tiger and Lion, and to Canidae, with Gray Wolf and Red Fox; Birds leads to Accipitridae, with Bald Eagle and Golden Eagle; Reptiles leads to Testudinidae and Greek Tortoise. Species sit closest to the boundary."}
+
+In this arrangement, a tiger and a lion can occupy nearby positions on the same branch, while an eagle lies on a different branch. The geometry gives the model room to represent both the depth of the hierarchy and the separation between branches.
+
+This is why hyperbolic embeddings can often represent tree-like or hierarchical data with less distortion, and sometimes with fewer dimensions, than comparable Euclidean embeddings. The advantage is not universal: it depends on whether the relationships in the data are genuinely hierarchical and on how the embedding is trained.
+
+Euclidean geometry remains a powerful choice for many machine learning problems. Similarity based on appearance, texture, or other non-hierarchical relationships may not benefit from a hyperbolic representation. The important point is not that one geometry replaces the other, but that the geometry should match the structure we want the model to learn.
+
+We now have the intuition needed to move from hyperbolic geometry to hyperbolic machine learning models. The next step is to understand how the same underlying geometry can be represented using different mathematical models, such as the Poincaré ball and the Lorentz (hyperboloid) model.
+
+*All illustrations are by the authors.*
+
+## References and further reading {#references .unnumbered}
+
+::: {#refs}
+:::
+
+<script type="module" src="../../../../assets/js/hyperbolic-hero.js"></script>
