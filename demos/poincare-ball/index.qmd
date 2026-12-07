@@ -1,0 +1,58 @@
+---
+title: Distance in the Poincaré disk
+description: Compare Euclidean and hyperbolic distance from the origin of the unit disk.
+toc: true
+downloads: [code/radial-distance.ipynb]
+---
+## Explore the disk {#explore}
+
+Adjust the radius and angle of point $P$. The blue segment is a hyperbolic geodesic from the origin $O$.
+
+<figure class="disk-figure">
+  <svg viewBox="0 0 300 300" role="img" aria-labelledby="disk-title disk-description">
+    <title id="disk-title">A radial geodesic in the Poincaré disk</title>
+    <desc id="disk-description">A segment extends from the disk center to a point selected by the radius and angle controls. The form reports both distances in text.</desc>
+    <circle class="disk-boundary" cx="150" cy="150" r="127"/>
+    <path class="disk-axis" d="M23 150H277 M150 23V277"/>
+    <circle class="disk-ring" cx="150" cy="150" r="58.6889" stroke-dasharray="3 4"/>
+    <circle class="disk-ring" cx="150" cy="150" r="96.7225" stroke-dasharray="3 4"/>
+    <circle class="disk-ring" cx="150" cy="150" r="114.9538" stroke-dasharray="3 4"/>
+    <line class="disk-geodesic" x1="150" y1="150" x2="207.2" y2="117"/>
+    <circle class="disk-point" cx="150" cy="150" r="4"/>
+    <circle class="disk-point disk-marker" cx="207.2" cy="117" r="6"/>
+    <text x="156" y="167">O</text>
+    <text x="280" y="154">x</text>
+    <text x="157" y="22">y</text>
+  </svg>
+  <form class="disk-inputs">
+    <fieldset>
+      <legend>Point coordinates</legend>
+      <label for="disk-radius">Euclidean radius <output name="radius-value" for="disk-radius" aria-live="off">0.52</output></label>
+      <input id="disk-radius" name="radius" type="range" min="0" max="0.99" step="0.01" value="0.52">
+      <label for="disk-angle">Angle <output name="angle-value" for="disk-angle" aria-live="off">30°</output></label>
+      <input id="disk-angle" name="angle" type="range" min="0" max="359" step="1" value="30">
+    </fieldset>
+    <dl class="disk-live">
+      <dt>Euclidean distance</dt><dd><output name="euclidean-value" for="disk-radius" aria-label="Euclidean distance" aria-live="off">0.520</output></dd>
+      <dt>Hyperbolic distance</dt><dd><output name="hyperbolic-value" for="disk-radius" aria-label="Hyperbolic distance">1.153</output></dd>
+    </dl>
+    <button type="reset">Reset point</button>
+  </form>
+  <figcaption>Dashed circles mark one, two, and three units of hyperbolic distance from the origin.</figcaption>
+</figure>
+
+<noscript><p>JavaScript is required to move the point. The figure shows the initial radius of 0.52.</p></noscript>
+<script type="module" src="../../assets/js/disk.js"></script>
+
+## Why the distances diverge {#distance}
+
+For curvature $-1$, integrating the radial metric gives
+
+$$
+d_{\mathbb D}(0,r) = \int_0^r \frac{2}{1-s^2}\,\mathrm ds
+= 2\operatorname{artanh}(r).
+$$
+
+The limit as $r$ approaches 1 from below is infinite. Rotation preserves the distance from the origin, so changing the angle moves the point along a circle of constant distance.
+
+[Download the Plotly notebook](code/radial-distance.ipynb){download="radial-distance.ipynb"} to plot the same relationship locally.

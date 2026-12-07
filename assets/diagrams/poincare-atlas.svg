@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 468" width="600" height="468">
+<title>Geodesics and distance rings in the Poincaré disk</title>
+<desc>The concentric rings mark hyperbolic distances one through four. Each circular geodesic intersects the disk boundary orthogonally.</desc>
+<rect width="600" height="468" fill="#0c1725"/>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1d2c40" stroke-width="1"/></pattern></defs>
+<rect x="14" y="13" width="572" height="440" fill="url(#grid)"/>
+<circle cx="300" cy="233" r="200" fill="#0e1d2f" stroke="#a2ccf5" stroke-width="1.45"/>
+<path d="M50 233H550 M300 22V445" stroke="#4a6787" stroke-dasharray="4 5" fill="none"/>
+<circle cx="300" cy="233" r="92.42" stroke="#5680a8" stroke-opacity=".54" stroke-dasharray="3 5" fill="none"/>
+<circle cx="300" cy="233" r="152.32" stroke="#5680a8" stroke-opacity=".54" stroke-dasharray="3 5" fill="none"/>
+<circle cx="300" cy="233" r="181.03" stroke="#5680a8" stroke-opacity=".54" stroke-dasharray="3 5" fill="none"/>
+<circle cx="300" cy="233" r="192.81" stroke="#5680a8" stroke-opacity=".54" stroke-dasharray="3 5" fill="none"/>
+<path d="M484.78 156.46 A82.84 82.84 0 0 0 484.78 309.54" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M498.29 206.89 A82.84 82.84 0 0 0 458.67 354.75" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M498.29 259.11 A82.84 82.84 0 0 0 421.75 391.67" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M484.78 309.54 A82.84 82.84 0 0 0 376.54 417.78" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M458.67 354.75 A82.84 82.84 0 0 0 326.11 431.29" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M421.75 391.67 A82.84 82.84 0 0 0 273.89 431.29" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M376.54 417.78 A82.84 82.84 0 0 0 223.46 417.78" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M326.11 431.29 A82.84 82.84 0 0 0 178.25 391.67" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M273.89 431.29 A82.84 82.84 0 0 0 141.33 354.75" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M223.46 417.78 A82.84 82.84 0 0 0 115.22 309.54" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M178.25 391.67 A82.84 82.84 0 0 0 101.71 259.11" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M141.33 354.75 A82.84 82.84 0 0 0 101.71 206.89" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M115.22 309.54 A82.84 82.84 0 0 0 115.22 156.46" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M101.71 259.11 A82.84 82.84 0 0 0 141.33 111.25" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M101.71 206.89 A82.84 82.84 0 0 0 178.25 74.33" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M115.22 156.46 A82.84 82.84 0 0 0 223.46 48.22" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M141.33 111.25 A82.84 82.84 0 0 0 273.89 34.71" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M178.25 74.33 A82.84 82.84 0 0 0 326.11 34.71" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M223.46 48.22 A82.84 82.84 0 0 0 376.54 48.22" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M273.89 34.71 A82.84 82.84 0 0 0 421.75 74.33" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M326.11 34.71 A82.84 82.84 0 0 0 458.67 111.25" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M376.54 48.22 A82.84 82.84 0 0 0 484.78 156.46" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M421.75 74.33 A82.84 82.84 0 0 0 498.29 206.89" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M458.67 111.25 A82.84 82.84 0 0 0 498.29 259.11" fill="none" stroke="#456a8e" opacity=".62"/>
+<path d="M466.29 121.89 A200.00 200.00 0 0 0 411.11 399.29" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M496.16 193.98 A200.00 200.00 0 0 0 339.02 429.16" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M496.16 272.02 A200.00 200.00 0 0 0 260.98 429.16" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M466.29 344.11 A200.00 200.00 0 0 0 188.89 399.29" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M411.11 399.29 A200.00 200.00 0 0 0 133.71 344.11" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M339.02 429.16 A200.00 200.00 0 0 0 103.84 272.02" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M260.98 429.16 A200.00 200.00 0 0 0 103.84 193.98" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M188.89 399.29 A200.00 200.00 0 0 0 133.71 121.89" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M133.71 344.11 A200.00 200.00 0 0 0 188.89 66.71" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M103.84 272.02 A200.00 200.00 0 0 0 260.98 36.84" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M103.84 193.98 A200.00 200.00 0 0 0 339.02 36.84" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M133.71 121.89 A200.00 200.00 0 0 0 411.11 66.71" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M188.89 66.71 A200.00 200.00 0 0 0 466.29 121.89" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M260.98 36.84 A200.00 200.00 0 0 0 496.16 193.98" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M339.02 36.84 A200.00 200.00 0 0 0 496.16 272.02" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M411.11 66.71 A200.00 200.00 0 0 0 466.29 344.11" fill="none" stroke="#547fa8" opacity=".70"/>
+<path d="M441.42 91.58 A482.84 482.84 0 0 0 300.00 433.00" fill="none" stroke="#74a1cb" opacity=".72"/>
+<path d="M500.00 233.00 A482.84 482.84 0 0 0 158.58 374.42" fill="none" stroke="#74a1cb" opacity=".72"/>
+<path d="M441.42 374.42 A482.84 482.84 0 0 0 100.00 233.00" fill="none" stroke="#74a1cb" opacity=".72"/>
+<path d="M300.00 433.00 A482.84 482.84 0 0 0 158.58 91.58" fill="none" stroke="#74a1cb" opacity=".72"/>
+<path d="M158.58 374.42 A482.84 482.84 0 0 0 300.00 33.00" fill="none" stroke="#74a1cb" opacity=".72"/>
+<path d="M100.00 233.00 A482.84 482.84 0 0 0 441.42 91.58" fill="none" stroke="#74a1cb" opacity=".72"/>
+<path d="M158.58 91.58 A482.84 482.84 0 0 0 500.00 233.00" fill="none" stroke="#74a1cb" opacity=".72"/>
+<path d="M300.00 33.00 A482.84 482.84 0 0 0 441.42 374.42" fill="none" stroke="#74a1cb" opacity=".72"/>
+<path d="M241.19 41.84 A377.73 377.73 0 0 0 491.16 291.81" fill="none" stroke="#b3d9ff" stroke-width="2.2"/>
+<circle cx="241.19" cy="41.84" r="3" fill="#d5ebff"/>
+<circle cx="491.16" cy="291.81" r="3" fill="#d5ebff"/>
+<path d="M358.81 424.16 A377.73 377.73 0 0 0 108.84 174.19" fill="none" stroke="#b3d9ff" stroke-width="2.2"/>
+<circle cx="358.81" cy="424.16" r="3" fill="#d5ebff"/>
+<circle cx="108.84" cy="174.19" r="3" fill="#d5ebff"/>
+<circle cx="300" cy="233" r="3.5" fill="#e4f2ff"/>
+<g fill="#b4cbe1" font-family="monospace" font-size="12">
+<text x="311" y="249">O</text><text x="556" y="237">x</text><text x="308" y="30">y</text>
+<path d="M488 110L533 76H557" stroke="#a1b6cb" fill="none"/>
+<text x="557" y="69" text-anchor="end">ideal boundary</text>
+<path d="M97 331l-32 24H46" stroke="#a1b6cb" fill="none"/>
+<text x="40" y="373">geodesics</text>
+</g>
+</svg>

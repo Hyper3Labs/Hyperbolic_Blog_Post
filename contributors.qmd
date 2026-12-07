@@ -1,0 +1,5 @@
+---
+title: Contributors
+description: Contributor information for the hyper³labs research and learning library.
+---
+<!-- platform:contributors -->

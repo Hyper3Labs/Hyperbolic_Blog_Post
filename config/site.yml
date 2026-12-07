@@ -1,0 +1,8 @@
+name: "hyper³labs"
+description: "Research and learning resources on geometry for machine learning."
+website: https://hyper3labs.com/
+github: https://github.com/Hyper3Labs
+huggingface: https://huggingface.co/hyper3labs
+official_article: https://hyper3labs.com/blog/the-geometry-mistake/
+# Pages supplies its configured base URL during deployment.
+public_url: ""

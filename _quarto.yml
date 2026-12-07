@@ -1,0 +1,47 @@
+project:
+  type: website
+  output-dir: _site
+website:
+  title: "hyper³labs"
+  description: "Research and learning resources on geometry for machine learning."
+  search:
+    location: navbar
+    type: overlay
+  bread-crumbs: true
+  page-navigation: true
+  back-to-top-navigation: true
+  navbar:
+    pinned: true
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Series
+        href: series/index.qmd
+      - text: Articles
+        href: articles/index.qmd
+      - text: Paper Reviews
+        href: paper-reviews/index.qmd
+      - text: Tutorials
+        href: tutorials/index.qmd
+      - text: Interactive Demos
+        href: demos/index.qmd
+      - text: About
+        href: about.qmd
+format:
+  html:
+    theme:
+      dark: [darkly, styles/theme-dark.scss, styles/shared.scss]
+      light: [flatly, styles/theme-light.scss, styles/shared.scss]
+    css: styles/custom.css
+    html-math-method: mathjax
+    smooth-scroll: false
+    code-copy: true
+    link-citations: true
+    page-layout: article
+    grid:
+      sidebar-width: 230px
+      body-width: 755px
+      margin-width: 205px
+      gutter-width: 2rem
+execute:
+  enabled: false

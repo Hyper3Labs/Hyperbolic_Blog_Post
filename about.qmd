@@ -1,0 +1,13 @@
+---
+title: About the library
+description: Research and learning from hyper³labs.
+---
+The hyper³labs research and learning library covers the geometry behind machine learning, from mathematical foundations to embeddings and retrieval. Educational examples state their assumptions and link to the research where readers can follow the details.
+
+## Organization
+
+<!-- platform:official-about -->
+
+## Contribute
+
+Propose a correction, a technical explanation, or a demonstration through the repository’s contributor workflow. See the [contributor directory](contributors.qmd).

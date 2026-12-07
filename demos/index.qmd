@@ -1,0 +1,9 @@
+---
+title: Interactive demos
+description: Explore mathematical ideas by changing their parameters and comparing the results.
+---
+## Geometry
+
+[Distance in the Poincaré disk](poincare-ball/index.qmd)
+
+Compare Euclidean and hyperbolic distance as a point approaches the edge of the disk.

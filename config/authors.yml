@@ -1,0 +1,11 @@
+hyper3labs:
+  name: "hyper³labs"
+  url: https://hyper3labs.com/
+# Use reviewed contributor IDs. Each entry accepts name, url, orcid,
+# and affiliations (a list of { name, url } mappings).
+seifeldin-elkerdany:
+  name: "Seifeldin Elkerdany"
+  url: https://www.linkedin.com/in/seifeldin-elkerdany-6b0520296/
+mohamed-elbassat:
+  name: "Mohamed ElBassat"
+  url: https://www.linkedin.com/in/mohamed-elbassat-18487a2b5/

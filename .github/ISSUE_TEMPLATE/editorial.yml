@@ -1,0 +1,17 @@
+name: Editorial proposal or correction
+description: Propose an explanation, report a technical issue, or suggest a reference.
+title: "[Editorial] "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or proposed topic
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Proposed change
+      description: Include a source or reproducible example where available.
+    validations:
+      required: true
